@@ -20,12 +20,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      # GitHub's Ubuntu runner already provides Android command-line tools.
-      # Avoid installing the obsolete SDK package named "tools".
-      - name: Install Android SDK packages
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install required Android SDK packages
+        run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
