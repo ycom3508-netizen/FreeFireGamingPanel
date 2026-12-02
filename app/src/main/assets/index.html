@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b10"><title>FF Gaming Panel</title>
+<style>
+:root{--bg:#090b10;--panel:#111722;--panel2:#182131;--line:#293548;--txt:#f5f6fa;--muted:#94a1b5;--orange:#ff7a18;--green:#43d69b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#3b1d0c 0,transparent 30%),var(--bg);color:var(--txt);font:15px Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 34px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#ff9b27,#e83e1c);display:grid;place-items:center;font-weight:900;font-size:19px}
+h1{font-size:17px;margin:0}.sub{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+.pill{font-size:10px;color:var(--green);border:1px solid #315344;border-radius:30px;padding:7px 9px}
+.hero{background:linear-gradient(120deg,#202a39,#171923 65%,#3b1d0c);border:1px solid var(--line);border-radius:18px;padding:19px;margin-bottom:14px}
+.kicker{font-size:10px;color:#ffb347;letter-spacing:2px;font-weight:bold}.hero h2{font-size:24px;margin:7px 0}.hero p{font-size:12px;color:#b4bdca;line-height:1.5;margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{font-size:20px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:13px}.tab{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);padding:11px 4px;font-size:11px;font-weight:bold}.tab.active{background:#302117;border-color:#9a4b1b;color:#ffb347}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.head h3{font-size:16px;margin:0}.head small{font-size:10px;color:var(--muted)}
+.items{display:grid;grid-template-columns:1fr;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;background:var(--panel2);border:1px solid #293447;border-radius:12px}.item b{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.switch{width:44px;height:25px;position:relative;flex:none}.switch input{opacity:0;width:0;height:0}.track{position:absolute;inset:0;border-radius:30px;background:#465166;transition:.2s}.track:before{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+.track{background:var(--orange)}.switch input:checked+.track:before{transform:translateX(19px)}
+.actions{display:flex;gap:8px;margin-top:13px}.action{flex:1;border:1px solid var(--line);background:#202a39;color:var(--txt);border-radius:10px;padding:12px;font-weight:bold;font-size:11px}.action.primary{background:linear-gradient(135deg,#ff8b20,#e84a1e);border:0}
+.notice{margin-top:12px;padding:12px;border:1px solid #59432b;background:#211a14;border-radius:11px;color:#d9c0a4;font-size:10px;line-height:1.5}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263345;padding:10px 15px;border-radius:30px;font-size:12px;display:none;box-shadow:0 8px 25px #0008}
+@media(min-width:600px){.items{grid-template-columns:1fr 1fr}.tabs{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">FF</div><div><h1>FREE FIRE PANEL</h1><div class="sub">PERSONAL GAMING DASHBOARD</div></div></div><div class="pill">● LOCAL MODE</div></header>
+<section class="hero"><div class="kicker">ANDROID PANEL · VERSION 1.0</div><h2>Welcome back</h2><p>Your personal panel settings are saved on this device. Switches and presets manage this app's interface only.</p></section>
+<section class="stats"><div class="stat"><b id="enabledCount">0</b><small>ENABLED UI OPTIONS</small></div><div class="stat"><b id="totalCount">0</b><small>AVAILABLE OPTIONS</small></div></section>
+<nav class="tabs" id="tabs"></nav>
+<section class="panel"><div class="head"><h3 id="sectionTitle">Aim Menu</h3><small id="sectionCount">0 OPTIONS</small></div><div class="items" id="items"></div>
+<div class="actions"><button class="action" id="reset">RESET ALL</button><button class="action primary" id="save">SAVE SETTINGS</button></div>
+</section>
+<div class="notice"><b>Safety notice:</b> This is a standalone UI/settings demo. Aimbot, Aimkill, Silent Aim, Head Aim and Teleport Kill are labels only; toggles do not connect to or modify Free Fire, game memory, files, network traffic, or gameplay. Settings are stored locally in this app's WebView storage.</div>
+</main><div class="toast" id="toast"></div>
+<script>
+const sections={
+"Aim Menu":[["Aimbot","UI toggle only"],["Aimkill","UI toggle only"],["Silent Aim","UI toggle only"],["Head Aim","UI toggle only"]],
+"Player Menu":[["Teleport Kill","UI toggle only"],["Player Profile","Local panel preference"],["Charm Menu","UI toggle only"]],
+"Visual Menu":[["Visual Menu","Display category"],["Crosshair Style","Panel preference"],["HUD Preview","Panel preference"]],
+"Misc Menu":[["Notifications","Panel preference"],["Quick Actions","Panel preference"],["Compact Layout","Panel preference"]],
+"Settings":[["Sound Effects","Panel preference"],["Animations","Panel preference"],["Dark Theme","Panel preference"]],
+"Config":[["Default Preset","Local preset"],["Custom Preset","Local preset"],["Auto Save","Local preference"]]
+};
+const KEY="ff_panel_settings_v1";let state={};let current="Aim Menu";
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){state={}}
+const tabs=document.getElementById("tabs"),items=document.getElementById("items");
+function notify(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1700)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));updateStats()}catch(e){notify("Could not save local settings")}}
+function updateStats(){let all=Object.values(sections).flat();document.getElementById("totalCount").textContent=all.length;document.getElementById("enabledCount").textContent=all.filter(x=>state[x[0]]).length}
+Object.keys(sections).forEach(name=>{let b=document.createElement("button");b.className="tab";b.textContent=name;b.onclick=()=>render(name);tabs.appendChild(b)});
+function render(name){current=name;document.getElementById("sectionTitle").textContent=name;document.getElementById("sectionCount").textContent=sections[name].length+" OPTIONS";items.innerHTML="";
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.textContent===name));
+sections[name].forEach(([label,desc])=>{let row=document.createElement("div");row.className="item";let info=document.createElement("div");info.innerHTML="<b></b><small></small>";info.querySelector("b").textContent=label;info.querySelector("small").textContent=desc;
+let lab=document.createElement("label");lab.className="switch";let input=document.createElement("input");input.type="checkbox";input.checked=!!state[label];input.setAttribute("aria-label",label);let track=document.createElement("span");track.className="track";input.onchange=()=>{state[label]=input.checked;persist()};lab.append(input,track);row.append(info,lab);items.append(row)});
+updateStats()}
+document.getElementById("save").onclick=()=>{persist();notify("Settings saved on this device")};
+document.getElementById("reset").onclick=()=>{if(confirm("Reset all panel settings?")){state={};persist();render(current);notify("All settings reset")}};
+render(current);updateStats();
+</script></body></html>
